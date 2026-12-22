@@ -8,34 +8,37 @@ This describes repository implementation only. No paid cloud deployment, product
 
 ## Verified claims
 
-- The existing local dataset contains 5,000 events; the default pipeline was not rerun in the final verification because it overwrites generated outputs.
-- An isolated dbt build completed 4 models and 6 data tests (10 successful nodes).
-- Dagster completed an isolated one-event run with temporary output paths.
-- Great Expectations previously validated the current Silver dataset with 10 expectations.
-- A read-only PyIceberg scan found 16 rows across two snapshots (snapshot scans: 15 and 16 rows).
-- Streamlit returned HTTP 200 when started briefly against existing Gold CSVs; the read-only server was stopped after verification.
-- Power BI export to a temporary directory reconciled five metrics; `total_orders` was correctly marked unavailable because source purchase records do not have usable order IDs.
-- The local and live Python suite completed with 28 passed.
-- Docker services for Redpanda, MinIO, PostgreSQL and Superset are healthy.
-- Superset has a live Gold database/dataset connection, chart and dashboard.
+- The existing local dataset contains 5,000 events.
+- Pytest passed 28 tests.
+- dbt build passed 10/10 nodes and data tests.
+- Dagster completed with `RUN_SUCCESS`.
+- Live Kafka integration passed on retry after broker-health validation.
+- Live MinIO integration and object checksum round-trips passed.
+- Iceberg read verification found 17 rows and 3 snapshots.
+- Streamlit returned HTTP 200.
+- Docker Redpanda, Console, MinIO, PostgreSQL, and Superset services were
+  healthy at final validation.
+- Power BI export reconciliation passed 6/6 metrics.
+- The PBIX opened successfully in Power BI Desktop and loaded an embedded
+  data model with five page definitions and 38 visual definitions.
 
 See [integration_verification.md](./integration_verification.md) for the
-verified live-service results. Power BI Desktop and Git commit history remain
-manual external deliverables.
+verified live-service results.
 
 ## Screenshots and Power BI report file
 
-No `.pbix`, `.pbip`, or report-page screenshots were found in the project. Power BI Desktop was not found at its standard executable path during this audit. No mock or fabricated screenshots are included.
+The actual PBIX is checked in at
+[`../powerbi/Clickstream_Inventory_Lakehouse.pbix`](../powerbi/Clickstream_Inventory_Lakehouse.pbix).
+Genuine Desktop screenshots are stored in
+[`../powerbi/screenshots/`](../powerbi/screenshots/).
 
-When the report is available, capture the actual five pages using Power BI Desktop or Windows Snipping Tool and save them in `powerbi/screenshots/` using these names:
+The existing report uses these working five-page names:
 
-- `executive-overview.png`
-- `customer-behaviour.png`
-- `sales-performance.png`
-- `product-performance.png`
-- `inventory-monitoring.png`
-
-Confirm all visible values use the synthetic project data before publishing screenshots. Do not include private customer or credential data.
+- Executive Sales
+- Inventory Analytics
+- Customer Analytics
+- Data Quality & Pipeline Monitoring
+- Streaming & Pipeline Health
 
 ## Suggested resume entry
 

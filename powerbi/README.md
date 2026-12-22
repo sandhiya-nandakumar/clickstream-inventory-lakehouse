@@ -15,9 +15,16 @@ pages:
 5. Streaming & Pipeline Health
 
 The report content covers the requested executive, sales, customer/funnel,
-inventory/product, and pipeline-quality areas. The supplied CSV/Parquet
-exports, DAX, star-schema documentation, and reconciliation report remain
-the source-control-ready supporting artifacts. Local Integration
+inventory/product, and pipeline-quality areas. The supplied CSV/Parquet exports, DAX, star-schema documentation, and
+reconciliation report remain the source-control-ready supporting artifacts.
+
+## Desktop validation
+
+Power BI Desktop opened the PBIX and loaded the embedded `DataModel`. The
+report archive contains five page definitions and 38 visual definitions.
+The Desktop screenshots confirm the loaded report and visible reconciled
+values. The archive should not be replaced by manually rewritten ZIP metadata;
+the verified report file is preserved and backed up under `powerbi/backups/`.
 
 Generate import datasets from an existing pipeline run:
 

@@ -209,11 +209,26 @@ commands.
 
 ## Power BI report and screenshots
 
-The project contains Power BI export/model/measure documentation but no
-PBIX/PBIP file or report screenshots. The five-page report was reported by the
-user but was not available for inspection in this workspace. See
-[docs/portfolio.md](docs/portfolio.md) before publishing screenshots or a
-report file.
+The project contains a validated [Power BI PBIX](powerbi/Clickstream_Inventory_Lakehouse.pbix).
+Power BI Desktop successfully opened the report and loaded its embedded data
+model. The report has five pages: Executive Sales, Inventory Analytics,
+Customer Analytics, Data Quality & Pipeline Monitoring, and Streaming &
+Pipeline Health. Genuine Desktop screenshots are stored under
+[`powerbi/screenshots/`](powerbi/screenshots/).
+
+The page labels differ from the requested portfolio wording where the existing
+working report already provides equivalent content:
+
+- Executive Sales covers executive sales KPIs and trends.
+- Inventory Analytics covers inventory and product stock.
+- Customer Analytics covers event funnel and customer behavior.
+- Data Quality & Pipeline Monitoring covers reconciliation and quality.
+- Streaming & Pipeline Health covers live event and pipeline monitoring.
+
+Supporting CSV/Parquet exports, DAX, relationships, and reconciliation
+artifacts are in [`powerbi/`](powerbi/). See
+[Power BI validation](powerbi/validation/report_validation.md) for the
+Desktop and reconciliation result.
 
 ## Current limitations
 

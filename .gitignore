@@ -27,6 +27,7 @@ powerbi/data/*
 !powerbi/data/.gitkeep
 !powerbi/data/*.csv
 !powerbi/data/*.parquet
+powerbi/backups/*.pbix
 dagster_home/
 .tmp_dagster_home_*/
 coverage.xml

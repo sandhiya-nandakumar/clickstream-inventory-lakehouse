@@ -1,8 +1,10 @@
 # Power BI Report Build Specification
 
-Power BI Desktop is not available in this environment, so no `.pbix` or `.pbip`
-has been generated. Build the report manually from the checked-in CSV exports
-and the model/measure specifications.
+Power BI Desktop is available and the actual PBIX has been opened and loaded.
+The checked-in report is
+`powerbi/Clickstream_Inventory_Lakehouse.pbix`. The report contains five
+working pages and the supporting CSV/Parquet exports remain available for
+refresh and reconciliation.
 
 ## Import
 

@@ -1,0 +1,72 @@
+Total Sales = SUM(fact_sales[sales_amount])
+
+Total Orders =
+IF(
+    CALCULATE(
+        COUNTROWS(fact_sales),
+        NOT(ISBLANK(fact_sales[order_id]))
+    ) = 0,
+    BLANK(),
+    DISTINCTCOUNT(fact_sales[order_id])
+)
+
+Average Order Value = DIVIDE([Total Sales], [Total Orders])
+
+Total Events = COUNTROWS(fact_customer_events)
+
+Unique Customers = DISTINCTCOUNT(fact_customer_events[customer_id])
+
+Product Views = CALCULATE(COUNTROWS(fact_customer_events), fact_customer_events[event_type] = "product_view")
+
+Add-to-Cart Count = CALCULATE(COUNTROWS(fact_customer_events), fact_customer_events[event_type] = "add_to_cart")
+
+Purchase Count = CALCULATE(COUNTROWS(fact_customer_events), fact_customer_events[event_type] = "purchase")
+
+Sessions With Product Views = CALCULATE(DISTINCTCOUNT(fact_customer_events[session_id]), fact_customer_events[event_type] = "product_view")
+
+Sessions With Purchases = CALCULATE(DISTINCTCOUNT(fact_customer_events[session_id]), fact_customer_events[event_type] = "purchase")
+
+Purchase Conversion Rate = DIVIDE([Sessions With Purchases], [Sessions With Product Views])
+
+Available Inventory = SUM(fact_inventory[available_inventory])
+
+Low-Stock Products = CALCULATE(DISTINCTCOUNT(fact_inventory[product_id]), fact_inventory[low_stock] = TRUE())
+
+Stockout Products = CALCULATE(DISTINCTCOUNT(fact_inventory[product_id]), fact_inventory[available_inventory] <= 0)
+
+Inventory Turnover = DIVIDE([Inventory Sold], [Available Inventory])
+
+Daily Sales = SUM(fact_sales[sales_amount])
+
+Inventory Sold = CALCULATE(SUM(fact_customer_events[quantity]), fact_customer_events[event_type] = "purchase")
+
+Inventory Received = CALCULATE(SUM(fact_customer_events[quantity]), fact_customer_events[event_type] = "inventory_received")
+
+Inventory Adjustments = CALCULATE(SUM(fact_customer_events[quantity]), fact_customer_events[event_type] = "inventory_adjusted")
+
+Sessions With Add-to-Cart =
+CALCULATE(
+    DISTINCTCOUNT(fact_customer_events[session_id]),
+    fact_customer_events[event_type] = "add_to_cart"
+)
+
+Cart Abandonment Estimate =
+DIVIDE(
+    [Sessions With Add-to-Cart] - [Sessions With Purchases],
+    [Sessions With Add-to-Cart]
+)
+
+Add-to-Cart Conversion Rate =
+DIVIDE([Purchase Count], [Add-to-Cart Count])
+
+Low-Stock Rate =
+DIVIDE([Low-Stock Products], DISTINCTCOUNT(fact_inventory[product_id]))
+
+Monthly Sales =
+CALCULATE(
+    [Total Sales],
+    DATESMTD(dim_date[date])
+)
+
+Daily Sales Trend =
+CALCULATE([Total Sales], ALLEXCEPT(dim_date, dim_date[date]))

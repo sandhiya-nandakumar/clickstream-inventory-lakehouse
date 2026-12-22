@@ -1,0 +1,68 @@
+[
+  {
+    "metric_name": "total_events",
+    "source_dataset": "Silver/Gold",
+    "source_value": 5000,
+    "exported_value": 5000,
+    "difference": 0.0,
+    "allowed_tolerance": 0.01,
+    "pass": true,
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric_name": "total_orders",
+    "source_dataset": "Silver/Gold",
+    "source_value": 745,
+    "exported_value": 745,
+    "difference": 0.0,
+    "allowed_tolerance": 0.01,
+    "pass": true,
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric_name": "total_sales",
+    "source_dataset": "Silver/Gold",
+    "source_value": 193563.23,
+    "exported_value": 193563.23,
+    "difference": 0.0,
+    "allowed_tolerance": 0.01,
+    "pass": true,
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric_name": "unique_customers",
+    "source_dataset": "Silver/Gold",
+    "source_value": 250,
+    "exported_value": 250,
+    "difference": 0.0,
+    "allowed_tolerance": 0.01,
+    "pass": true,
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric_name": "product_count",
+    "source_dataset": "Silver/Gold",
+    "source_value": 30,
+    "exported_value": 30,
+    "difference": 0.0,
+    "allowed_tolerance": 0.01,
+    "pass": true,
+    "status": "PASS",
+    "note": ""
+  },
+  {
+    "metric_name": "inventory_total",
+    "source_dataset": "Silver/Gold",
+    "source_value": 3402,
+    "exported_value": 3402,
+    "difference": 0.0,
+    "allowed_tolerance": 0.01,
+    "pass": true,
+    "status": "PASS",
+    "note": ""
+  }
+]

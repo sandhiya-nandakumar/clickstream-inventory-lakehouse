@@ -1,0 +1,11 @@
+{
+  "title": "Real-Time Clickstream and Inventory Lakehouse",
+  "status": "NOT_RUNTIME_VERIFIED",
+  "pages": [
+    "Executive Overview",
+    "Customer Behaviour",
+    "Sales Analytics",
+    "Inventory Analytics",
+    "Data Quality"
+  ]
+}

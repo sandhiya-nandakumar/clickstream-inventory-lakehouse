@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_events
+    description: Standardized Silver events read from Parquet.
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+      - name: event_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - page_view
+                  - product_search
+                  - product_view
+                  - add_to_cart
+                  - remove_from_cart
+                  - checkout_started
+                  - purchase
+                  - order_cancelled
+                  - inventory_received
+                  - inventory_adjusted
+                  - inventory_reserved
+                  - inventory_replenished
+                  - product_returned
+                  - inventory_update
+  - name: int_sales_events
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - unique
+      - name: sales_amount
+        tests:
+          - not_null

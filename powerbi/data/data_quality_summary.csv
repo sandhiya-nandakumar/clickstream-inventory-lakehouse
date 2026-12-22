@@ -1,0 +1,2 @@
+total_records,valid_records,invalid_records,quarantined_records,pass_rate
+5000,5000,0,0,1.0

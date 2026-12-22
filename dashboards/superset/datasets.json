@@ -1,0 +1,20 @@
+[
+  {
+    "name": "gold_daily_metrics",
+    "source": "PostgreSQL/Gold",
+    "table": "gold_daily_metrics",
+    "status": "NOT_RUNTIME_VERIFIED"
+  },
+  {
+    "name": "gold_inventory",
+    "source": "PostgreSQL/Gold",
+    "table": "gold_inventory",
+    "status": "NOT_RUNTIME_VERIFIED"
+  },
+  {
+    "name": "gold_event_funnel",
+    "source": "PostgreSQL/Gold",
+    "table": "gold_event_funnel",
+    "status": "NOT_RUNTIME_VERIFIED"
+  }
+]

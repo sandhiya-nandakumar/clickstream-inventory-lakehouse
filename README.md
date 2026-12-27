@@ -6,9 +6,9 @@ An end-to-end data engineering portfolio project for e-commerce clickstream and 
 
 ## Live demo
 
-**Streamlit app:** *Deployment pending — publish this repository on Streamlit Community Cloud using `streamlit_app.py` and `requirements-cloud.txt`, then replace this line with the generated public app URL.*
+**[Open the live Streamlit dashboard](https://clickstream-inventory-lakehouse-qwagtwup6vunvkusjg8vzf.streamlit.app/)**
 
-The cloud entry point bootstraps a deterministic 5,000-event synthetic dataset when Gold outputs are absent, then runs the existing Streamlit dashboard. No Docker, Kafka broker, MinIO, or Power BI sign-in is required for the hosted demonstration.
+The dashboard is deployed on Streamlit Community Cloud. The cloud entry point bootstraps a deterministic 5,000-event synthetic dataset when Gold outputs are absent, then runs the existing Streamlit dashboard. No Docker, Kafka broker, MinIO, or Power BI sign-in is required for the hosted demonstration.
 
 ## Demonstration finding (synthetic events)
 
@@ -109,7 +109,7 @@ The query templates are committed; numerical SQL findings should be added only a
 2. Choose **New app** and select `sandhiya-nandakumar/clickstream-inventory-lakehouse`, branch `main`.
 3. Set **Main file path** to `streamlit_app.py`.
 4. In Advanced settings, set the dependency file to `requirements-cloud.txt` if the UI exposes that field; otherwise copy its dependencies into `requirements.txt` for the deployment.
-5. Deploy. Once the app is healthy, copy its public URL into the **Live demo** line above.
+5. Deploy. The public app is available at the **Live demo** link above.
 
 The hosted app uses a generated dataset and ephemeral cloud storage. It is a portfolio demonstration, not a persistent production service.
 

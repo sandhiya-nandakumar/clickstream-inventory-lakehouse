@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import math
 import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,7 +85,7 @@ def main() -> None:
             "|---|---|---:|---:|---:|",
         ]
         for row in top_products.itertuples(index=False):
-            description = str(row.description or "").replace("|", "\\|").replace("\\n", " ")
+            description = str(row.description or "").replace("|", "\\|").replace("\n", " ")
             lines.append(f"| {row.stock_code} | {description} | {int(row.orders):,} | {int(row.units):,} | {money(row.revenue)} |")
 
         lines += [
@@ -105,8 +106,8 @@ def main() -> None:
             "|---|---:|---:|---:|",
         ]
         for row in monthly.itertuples(index=False):
-            prev = "—" if row.previous_month is None else money(row.previous_month)
-            mom = "—" if row.mom_change_pct is None else f"{row.mom_change_pct:.2f}%"
+            prev = "—" if math.isnan(float(row.previous_month)) else money(row.previous_month)
+            mom = "—" if math.isnan(float(row.mom_change_pct)) else f"{row.mom_change_pct:.2f}%"
             lines.append(f"| {row.invoice_month} | {money(row.revenue)} | {prev} | {mom} |")
 
         if not retention.empty:

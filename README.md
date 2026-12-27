@@ -85,23 +85,27 @@ The validated report is [powerbi/Clickstream_Inventory_Lakehouse.pbix](powerbi/C
 
 ![Inventory and product analytics](powerbi/screenshots/inventory_product_analytics.png)
 
-## Real-world SQL case study
+## Real-world SQL case study — UCI Online Retail
 
-A separate SQL case study uses the **UCI Online Retail** transaction dataset (2010–2011), not generated clickstream events. It demonstrates:
+The synthetic clickstream demo and the real-data case study are deliberately separate. This analysis uses the **UCI Online Retail** transaction dataset (2010–2011) to demonstrate reproducible retail SQL—not real clickstream behaviour.
 
-- Joins across transaction, customer, and product views.
-- Window functions with `LAG` for month-over-month revenue.
-- Customer cohort retention by first-purchase month.
-- Cleaning of cancellations and non-positive line values.
-
-See [SQL analysis](sql/online_retail_analysis.sql) and [case-study notes](docs/real_data_sql_case_study.md). Download and prepare the public source with:
+The workflow downloads and normalizes the public workbook, builds DuckDB views, executes the analytical queries, exports result CSVs locally, and writes a findings report to `docs/online_retail_findings.md`.
 
 ```powershell
-pip install -r requirements-analysis.txt
+python -m pip install -r requirements-analysis.txt
 python scripts/prepare_online_retail.py
+python scripts/run_online_retail_analysis.py
 ```
 
-The query templates are committed; numerical SQL findings should be added only after running them on the downloaded source.
+The analysis covers:
+- Revenue, units, invoices, customers, and date coverage after documented filters.
+- Top products and country-level performance using joins and aggregations.
+- Monthly revenue and month-over-month change using `LAG`.
+- Customer cohort retention by first-purchase month.
+
+**Reproducibility and interpretation:** the SQL excludes cancellation invoices, non-positive quantity/price lines, and rows without a customer ID from the sales view. The report records these definitions and is generated from the downloaded source when the command is run. The raw workbook and generated CSVs are not committed. No numerical findings are claimed until the workflow has been executed; after running it, review and commit the generated `docs/online_retail_findings.md`.
+
+See [SQL analysis](sql/online_retail_analysis.sql), [case-study instructions](docs/real_data_sql_case_study.md), and [findings report](docs/online_retail_findings.md).
 
 ## Deploy the Streamlit demo
 

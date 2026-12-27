@@ -1,0 +1,6 @@
+# Minimal dependencies for Streamlit Community Cloud demo
+pandas>=2.2,<3.0
+pyarrow>=17,<25
+streamlit>=1.39,<2.0
+plotly>=5.24,<7.0
+duckdb>=1.1,<2.0

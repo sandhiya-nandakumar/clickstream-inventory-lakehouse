@@ -1,6 +1,26 @@
 # Real-Time Clickstream & Inventory Lakehouse
 
-An end-to-end, local-first data engineering project for e-commerce clickstream and inventory analytics. It demonstrates event ingestion, Bronze–Silver–Gold data processing, SQL transformations, data-quality validation, orchestration, and Power BI reporting.
+An end-to-end data engineering portfolio project for e-commerce clickstream and inventory analytics. It demonstrates event ingestion, Bronze–Silver–Gold processing, SQL transformations, data-quality validation, orchestration, and Power BI reporting.
+
+<sub>Portfolio demo data is generated and synthetic. It does not represent real customers, transactions, or production traffic.</sub>
+
+## Live demo
+
+**Streamlit app:** *Deployment pending — publish this repository on Streamlit Community Cloud using `streamlit_app.py` and `requirements-cloud.txt`, then replace this line with the generated public app URL.*
+
+The cloud entry point bootstraps a deterministic 5,000-event synthetic dataset when Gold outputs are absent, then runs the existing Streamlit dashboard. No Docker, Kafka broker, MinIO, or Power BI sign-in is required for the hosted demonstration.
+
+## Demonstration finding (synthetic events)
+
+A session-level re-count of the checked-in 5,000-row generated event export found 624 distinct sessions. In the ordered product-view → add-to-cart → purchase funnel:
+
+| Stage | Sessions containing stage |
+|---|---:|
+| Product view | 568 |
+| Add to cart | 510 |
+| Purchase | 437 |
+
+The largest adjacent-stage loss was **add-to-cart to purchase: 73 sessions (14.3% of add-to-cart sessions)**. Product-view to add-to-cart lost 58 sessions (10.2%). These are descriptive results from generated demonstration data only—not evidence of actual customer behaviour or a real business problem.
 
 ## Architecture
 
@@ -20,7 +40,7 @@ Synthetic clickstream / inventory events
                          |
                 Gold CSV / Parquet
                          |
-          Power BI report + analytics
+          Streamlit + Power BI analytics
 ```
 
 ## Technology stack
@@ -30,19 +50,10 @@ Synthetic clickstream / inventory events
 - **Processing and SQL:** Python, DuckDB, dbt
 - **Orchestration:** Dagster
 - **Data quality:** automated Python and dbt checks
-- **Analytics:** Power BI, DAX, curated CSV/Parquet exports
+- **Analytics:** Streamlit, Power BI, DAX
 - **Local services:** Docker Compose; optional PostgreSQL and Superset
 
-## Business questions
-
-- How do event volume, sessions, and sales change over time?
-- At which stages do users abandon the shopping funnel?
-- Which products have low-stock or inventory risk?
-- Do curated Gold metrics reconcile with the source and exported reporting data?
-
-## Verified results
-
-The repository's final verification report records:
+## Verified local engineering results
 
 | Validation | Result |
 |---|---:|
@@ -54,11 +65,11 @@ The repository's final verification report records:
 | Power BI report | **5 pages, 38 visuals** |
 | Existing Iceberg table snapshot history | **3 snapshots** |
 
-The current sample dataset contains 5,000 generated events; the Power BI export reconciled 745 purchase orders after deterministic order-ID backfill. These are local validation results, not production-scale throughput claims. See [docs/test_report.md](docs/test_report.md) and [Power BI validation](powerbi/validation/report_validation.md) for details and limitations.
+The checked-in verification report records 5,000 generated events and 745 reconciled purchase orders after deterministic order-ID backfill. These are local validation results, not production-scale throughput claims. See [docs/test_report.md](docs/test_report.md).
 
 ## Power BI report
 
-The validated report file is [powerbi/Clickstream_Inventory_Lakehouse.pbix](powerbi/Clickstream_Inventory_Lakehouse.pbix). It contains five pages covering executive sales, inventory, customer/event funnel, data quality, and streaming/pipeline health.
+The validated report is [powerbi/Clickstream_Inventory_Lakehouse.pbix](powerbi/Clickstream_Inventory_Lakehouse.pbix). It contains five pages covering executive sales, inventory, customer/event funnel, data quality, and streaming/pipeline health.
 
 ### Dashboard screenshots
 
@@ -74,55 +85,66 @@ The validated report file is [powerbi/Clickstream_Inventory_Lakehouse.pbix](powe
 
 ![Inventory and product analytics](powerbi/screenshots/inventory_product_analytics.png)
 
-More screenshots are available in [powerbi/screenshots](powerbi/screenshots/).
+## Real-world SQL case study
+
+A separate SQL case study uses the **UCI Online Retail** transaction dataset (2010–2011), not generated clickstream events. It demonstrates:
+
+- Joins across transaction, customer, and product views.
+- Window functions with `LAG` for month-over-month revenue.
+- Customer cohort retention by first-purchase month.
+- Cleaning of cancellations and non-positive line values.
+
+See [SQL analysis](sql/online_retail_analysis.sql) and [case-study notes](docs/real_data_sql_case_study.md). Download and prepare the public source with:
+
+```powershell
+pip install -r requirements-analysis.txt
+python scripts/prepare_online_retail.py
+```
+
+The query templates are committed; numerical SQL findings should be added only after running them on the downloaded source.
+
+## Deploy the Streamlit demo
+
+1. Open [Streamlit Community Cloud](https://share.streamlit.io/) and sign in with GitHub.
+2. Choose **New app** and select `sandhiya-nandakumar/clickstream-inventory-lakehouse`, branch `main`.
+3. Set **Main file path** to `streamlit_app.py`.
+4. In Advanced settings, set the dependency file to `requirements-cloud.txt` if the UI exposes that field; otherwise copy its dependencies into `requirements.txt` for the deployment.
+5. Deploy. Once the app is healthy, copy its public URL into the **Live demo** line above.
+
+The hosted app uses a generated dataset and ephemeral cloud storage. It is a portfolio demonstration, not a persistent production service.
 
 ## Run locally (Windows PowerShell)
 
 Use Python 3.11 for the project's tested environment.
 
 ```powershell
-# Create and activate a virtual environment
 py -3.11 -m venv .venv311
-.\.venv311\Scripts\Activate.ps1
-
-# Install dependencies
+.\\.venv311\\Scripts\\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-
-# Generate sample events and run the local batch pipeline
 python -m src.generate_data --count 5000
 python -m src.pipeline
-
-# Launch the Streamlit dashboard
 streamlit run src/dashboard.py
 ```
 
-For Docker-backed services and the Redpanda streaming path, follow [docs/docker_setup.md](docs/docker_setup.md) and the relevant instructions in [docs/testing.md](docs/testing.md). Do not run destructive reset commands against data you want to preserve.
+For Docker-backed services and the Redpanda streaming path, follow [docs/docker_setup.md](docs/docker_setup.md) and [docs/testing.md](docs/testing.md). Do not run destructive reset commands against data you want to preserve.
 
 ## Repository structure
 
 - `src/` — event generation, producer/consumer, pipeline, dashboard
 - `scripts/` — service setup and operational utilities
+- `sql/` — real-dataset analytical SQL
 - `dbt/` — SQL models and data tests
 - `orchestration/` — Dagster definitions
 - `tests/` — unit and integration tests
-- `data/` — Bronze, Silver, and Gold sample/derived data
+- `data/` — Bronze, Silver, and Gold runtime data (not committed)
 - `powerbi/` — PBIX, DAX, model assets, exports, screenshots, validation
 - `docs/` — architecture, setup, testing, and verification reports
 
 ## Important limitations
 
-- The project is a local-first portfolio demonstration using generated/sample data; no production traffic or real customer data is represented.
-- Iceberg uses the catalog and storage configuration documented in the repository; it should not be described as an S3-backed REST catalog unless separately configured and verified.
-- Superset assets/configuration should not be presented as a deployed dashboard unless the Superset import and query workflow is independently verified.
-- Reported metrics are tied to the checked-in validation evidence and local run; they are not a guarantee of live service availability on another machine.
-
-## Documentation
-
-- [Architecture](docs/architecture.md)
-- [Setup guide](docs/setup_guide.md)
-- [Docker setup](docs/docker_setup.md)
-- [Testing guide](docs/testing.md)
-- [Final automated test report](docs/test_report.md)
-- [Integration verification](docs/integration_verification.md)
-- [Power BI validation](powerbi/validation/report_validation.md)
+- Clickstream and inventory events are synthetic; no real customer data or production traffic is represented.
+- The UCI Online Retail analysis is a separate real-world transaction dataset and must not be conflated with the synthetic clickstream demo.
+- Iceberg uses the catalog and storage configuration documented in the repository; do not describe it as an S3-backed REST catalog unless separately configured and verified.
+- Superset assets/configuration are not a deployed dashboard.
+- Reported engineering metrics are tied to checked-in local validation evidence and are not guarantees of live service availability.

@@ -2,22 +2,36 @@
 
 ## Dataset
 
-This analysis uses the **UCI Machine Learning Repository — Online Retail** transaction dataset (UK-based online retailer, 2010–2011), not the project's generated clickstream events. Source: https://archive.ics.uci.edu/dataset/352/online+retail . Download and normalize it with:
+This analysis uses the **UCI Machine Learning Repository — Online Retail** transaction dataset (UK-based online retailer, 2010–2011), not the project's generated clickstream events.
+
+- Dataset page: https://archive.ics.uci.edu/dataset/352/online+retail
+- The preparation script downloads the source archive on demand. The workbook and normalized CSV are not committed.
+- Run from the repository root:
 
 ```powershell
-pip install -r requirements-analysis.txt
+python -m pip install -r requirements-analysis.txt
 python scripts/prepare_online_retail.py
+python scripts/run_online_retail_analysis.py
 ```
 
-## SQL techniques demonstrated
+## What the workflow executes
 
-- **Joins:** transaction fact joined to customer and product dimensions derived from the source.
-- **Window functions:** `LAG` calculates month-over-month revenue change.
-- **Cohort retention:** first-purchase month is the cohort; monthly active customers are compared with cohort size.
-- **Data cleaning:** cancellation invoices and non-positive quantity/price lines are excluded from the sales view.
+The DuckDB SQL creates a filtered sales view and analytical views for:
+- Top products by net positive line revenue and units.
+- Country performance by invoices, customers, units, and revenue.
+- Monthly revenue and month-over-month percentage change using `LAG`.
+- Cohort retention by first-purchase month and elapsed month number.
 
-Run the statements in [online_retail_analysis.sql](../sql/online_retail_analysis.sql) from the repository root with DuckDB. The downloaded workbook is intentionally not committed; the script fetches it from UCI on demand.
+## Definitions and caveats
 
-## Findings status
+- Invoice numbers beginning with `C` are treated as cancellations and excluded from the sales view.
+- Rows with non-positive quantity or unit price are excluded from sales calculations.
+- Rows without a customer ID are excluded from customer-level sales and cohort calculations.
+- Line revenue is `Quantity * UnitPrice`; it is not a margin or profit measure.
+- The dataset is historical transaction data, not clickstream event data and not evidence about the synthetic demo funnel.
 
-The SQL is prepared, but query outputs have **not yet been executed and measured in this environment**. Do not quote revenue, retention, top products, or month-over-month percentages until you run the queries and record the output. This avoids inventing findings.
+## Outputs
+
+The runner writes CSV result tables under `reports/online_retail/` and generates `docs/online_retail_findings.md`. The report includes the run-time row counts, date range, revenue totals, and ranked results computed from the downloaded source.
+
+**Do not copy example values or invent results.** The findings report is generated only when the analysis command successfully executes against the local dataset. Review the generated report before committing it.

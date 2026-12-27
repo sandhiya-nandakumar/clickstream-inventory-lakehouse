@@ -145,7 +145,7 @@ def main() -> None:
             "to the synthetic clickstream dashboard or interpreted as production metrics.",
             "",
         ]
-        FINDINGS.write_text("\\n".join(lines), encoding="utf-8")
+        FINDINGS.write_text("\n".join(lines), encoding="utf-8")
         print(f"UCI Online Retail analysis completed.")
         print(f"Source rows: {source_rows:,} | filtered sales rows: {sales_rows:,}")
         print(f"Invoices: {invoices:,} | customers: {customers:,} | countries: {countries:,}")

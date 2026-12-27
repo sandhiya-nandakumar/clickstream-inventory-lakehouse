@@ -25,7 +25,7 @@ def main():
     if missing:
         raise ValueError(f"Unexpected UCI schema; missing: {sorted(missing)}")
     df["InvoiceDate"] = pd.to_datetime(df["InvoiceDate"], errors="coerce")
-    df["CustomerID"] = df["CustomerID"].astype("string").str.replace(r"\\.0$", "", regex=True)
+    df["CustomerID"] = df["CustomerID"].astype("string").str.replace(r"\.0$", "", regex=True)
     df = df.dropna(subset=["InvoiceNo", "StockCode", "InvoiceDate", "CustomerID", "Country"])
     df.to_csv(OUT / "online_retail_clean.csv", index=False)
     print(f"Saved {len(df):,} cleaned rows to {OUT / 'online_retail_clean.csv'}")

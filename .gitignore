@@ -36,3 +36,7 @@ htmlcov/
 *.key
 secrets/
 credentials.json
+
+# Downloaded UCI source and generated real-data query exports (reproducible locally)
+data/online_retail/
+reports/online_retail/

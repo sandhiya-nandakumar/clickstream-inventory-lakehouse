@@ -1,6 +1,6 @@
 # UCI Online Retail — findings report
 
-<badge>Not yet executed</badge>
+**Status: Not yet executed.**
 
 This report is generated from the downloaded UCI Online Retail workbook. No numerical findings are included until the SQL workflow has been run locally.
 
